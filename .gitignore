@@ -1,0 +1,12 @@
+# Dossier de sortie (images PPM)
+outputomp/*
+outputmpi/*
+output/*
+*.avi
+*.mkv
+
+# Fichiers temporaires
+*.o
+*.obj
+.vscode/
+.DS_Store

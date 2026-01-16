@@ -1,0 +1,9 @@
+# FICHIER DE DEFINITION DES OBSTACLES
+# Format: type_forme parametres
+# Pour un rectangle: rectangle x1 y1 x2 y2
+# Pour un cercle: circle centre_x centre_y rayon
+
+
+circle 120 200 25
+circle 220 130 40
+rectangle 220 180 280 220
