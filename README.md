@@ -1,9 +1,11 @@
 # Rapport de Performance - Simulation Wind Tunnel
 ## Lattice Boltzmann Method (LBM)
 
+avant toute chose, crééez des dossiers output, outputomp et outputmpi à la racine
+
 ---
 
-## 📊 Configuration de la Simulation
+## Configuration de la Simulation
 
 - **Grille**: 600 x 400 = 240,000 cellules
 - **Itérations**: 10,000 steps
@@ -12,7 +14,7 @@
 
 ---
 
-## 🔧 Version 1: Séquentielle (Sans parallélisme)
+## Version 1: Séquentielle (Sans parallélisme)
 
 ### Commande de compilation et exécution
 ```bash
@@ -31,7 +33,7 @@ ffmpeg -framerate 30 -i output/frame_%05d.ppm -c:v libx264 -pix_fmt yuv420p -crf
 
 ---
 
-## ⚡ Version 2: OpenMP (Parallélisme mémoire partagée)
+## Version 2: OpenMP (Parallélisme mémoire partagée)
 
 ### Commande de compilation et exécution
 ```bash
@@ -54,7 +56,7 @@ ffmpeg -framerate 30 -i outputomp/frame_%05d.ppm -c:v libx264 -pix_fmt yuv420p -
 
 ---
 
-## 🌐 Version 3: MPI + OpenMP (Parallélisme hybride)
+## Version 3: MPI + OpenMP (Parallélisme hybride)
 
 ### Commande de compilation et exécution
 ```bash
@@ -81,7 +83,7 @@ ffmpeg -framerate 30 -i outputmpi/frame_%05d.ppm -c:v libx264 -pix_fmt yuv420p -
 
 ---
 
-## 📈 Analyse Comparative
+## Analyse Comparative
 
 | Version | Temps Total | Speedup | Temps/itération |
 |---------|-------------|---------|-----------------|
@@ -89,7 +91,7 @@ ffmpeg -framerate 30 -i outputmpi/frame_%05d.ppm -c:v libx264 -pix_fmt yuv420p -
 | **OpenMP** | 21.00 s | **13.5x** | 2.10 ms |
 | **MPI + OpenMP** | 31.77 s | 8.9x | 3.18 ms |
 
-### 🔍 Observations
+### Observations
 
 1. **OpenMP seul est le plus performant** pour cette taille de problème
    - Meilleur speedup (13.5x)
@@ -109,11 +111,12 @@ ffmpeg -framerate 30 -i outputmpi/frame_%05d.ppm -c:v libx264 -pix_fmt yuv420p -
 
 ---
 
-## 🎬 Génération des vidéos
+## Génération des vidéos
 
 Les trois versions génèrent des animations au format MP4:
 - `output.mp4` - Version séquentielle
 - `output_omp.mp4` - Version OpenMP
 - `output_omp_mpi.mp4` - Version MPI + OpenMP
+
 
 **Paramètres vidéo**: 30 fps, codec H.264, qualité CRF 20
